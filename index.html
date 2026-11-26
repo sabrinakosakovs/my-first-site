@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой первый сайт — Neon</title>
+  <meta name="description" content="Личная страница-визитка, созданная по заданию и опубликованная на GitHub Pages.">
+  <style>
+    :root {
+      --bg: #05060f;
+      --text: #e8ecff;
+      --muted: #9aa3c7;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent1: #7c5cff;
+      --accent2: #00d4ff;
+      --accent3: #ff4ecd;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6ff;
+      --text: #10132a;
+      --muted: #5a6285;
+      --card: rgba(255, 255, 255, 0.7);
+      --border: rgba(16, 19, 42, 0.1);
+      --shadow: 0 20px 60px rgba(80, 90, 160, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* ---------- Фоновые слои ---------- */
+    .bg-mesh {
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      background:
+        radial-gradient(40% 40% at 20% 20%, rgba(124, 92, 255, 0.35), transparent 70%),
+        radial-gradient(35% 35% at 80% 30%, rgba(0, 212, 255, 0.28), transparent 70%),
+        radial-gradient(45% 45% at 50% 85%, rgba(255, 78, 205, 0.25), transparent 70%);
+      filter: blur(40px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    html[data-theme="light"] .bg-mesh {
+      opacity: 0.55;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(3%, -2%, 0) scale(1.02); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+    }
+
+    html[data-theme="light"] .grid-overlay {
+      background-image:
+        linear-gradient(rgba(16, 19, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 19, 42, 0.05) 1px, transparent 1px);
+    }
+
+    /* Свечение под курсором */
+    .cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.22), transparent 65%);
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    /* ---------- Шапка ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px clamp(16px, 5vw, 64px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 62%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      box-shadow: 0 0 18px var(--accent2);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 2vw, 24px);
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .theme-btn {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px) rotate(-8deg);
+      box-shadow: 0 10px 24px rgba(124, 92, 255, 0.35);
+    }
+
+    /* ---------- Общие секции ---------- */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: clamp(56px, 9vw, 120px) clamp(16px, 5vw, 64px);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 36px;
+      max-width: 620px;
+      line-height: 1.6;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 26px;
+      padding-top: clamp(40px, 8vw, 80px);
+      padding-bottom: clamp(60px, 10vw, 120px);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.85rem;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .pill .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22e584;
+      box-shadow: 0 0 12px #22e584;
+      animation: pulse 1.8s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      font-weight: 800;
+      max-width: 16ch;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--accent1), var(--accent2) 45%, var(--accent3));
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shift 6s ease-in-out infinite;
+    }
+
+    @keyframes shift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    .typed-wrap {
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      color: var(--muted);
+      min-height: 1.6em;
+      font-family: "Consolas", "Courier New", monospace;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent2);
+      vertical-align: -0.18em;
+      margin-left: 2px;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(120deg, var(--accent1), var(--accent2));
+      box-shadow: 0 12px 34px rgba(124, 92, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(0, 212, 255, 0.45);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: var(--card);
+      border-color: var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+    }
+
+    .scroll-hint {
+      margin-top: clamp(28px, 5vw, 56px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint span {
+      display: block;
+      width: 26px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .scroll-hint span::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 5px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--accent2);
+      transform: translateX(-50%);
+      animation: wheel 1.6s ease-in-out infinite;
+    }
+
+    @keyframes wheel {
+      0%   { opacity: 0; transform: translate(-50%, 0); }
+      35%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, 16px); }
+    }
+
+    /* ---------- Карточки ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      padding: 28px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(140deg, var(--accent1), transparent 40%, transparent 60%, var(--accent2));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.25), rgba(0, 212, 255, 0.18));
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Статы ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 26px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat b {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+    }
+
+    /* ---------- Таймлайн ---------- */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+      display: grid;
+      gap: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(var(--accent1), var(--accent2), transparent);
+      border-radius: 2px;
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent2);
+      box-shadow: 0 0 14px var(--accent2);
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Футер ---------- */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 44px 20px 60px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer .heart {
+      color: var(--accent3);
+      display: inline-block;
+      animation: pulse 1.6s infinite;
+    }
+
+    @media (max-width: 640px) {
+      nav a:not(.nav-keep) { display: none; }
+      header { padding: 12px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-mesh"></div>
+  <canvas id="particles"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      my-first-site
+    </div>
+    <nav>
+      <a href="#features">Возможности</a>
+      <a href="#steps">Как это сделано</a>
+      <a href="#contacts" class="nav-keep">Контакты</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Переключить тему">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="pill reveal">
+        <span class="live-dot"></span>
+        Опубликовано на GitHub Pages
+      </div>
+
+      <h1 class="reveal">
+        Привет, я делаю <span class="gradient-text">крутые сайты</span> с нуля
+      </h1>
+
+      <div class="typed-wrap reveal">
+        <span id="typed"></span><span class="caret"></span>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#features">Смотреть дальше →</a>
+        <a class="btn btn-ghost" href="#steps">Как это работает</a>
+      </div>
+
+      <div class="scroll-hint reveal">
+        <span></span>
+        Листай вниз
+      </div>
+    </section>
+
+    <!-- ВОЗМОЖНОСТИ -->
+    <section id="features">
+      <h2 class="reveal">Что умеет эта страница</h2>
+      <p class="section-sub reveal">
+        Один HTML-файл, ноль зависимостей. Всё работает быстро, адаптивно и без сборки.
+      </p>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>Молниеносная загрузка</h3>
+          <p>Никаких библиотек и фреймворков. Только чистый HTML, CSS и JavaScript.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">✨</div>
+          <h3>Живая анимация</h3>
+          <p>Частицы на canvas, градиентный фон и мягкое появление блоков при скролле.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">📱</div>
+          <h3>Адаптивность</h3>
+          <p>Корректно выглядит на телефоне, планшете и большом мониторе.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🌗</div>
+          <h3>Две темы</h3>
+          <p>Тёмная и светлая тема переключаются одной кнопкой и запоминаются.</p>
+        </article>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b>1</b><small>HTML-файл</small></div>
+        <div class="stat"><b>0</b><small>зависимостей</small></div>
+        <div class="stat"><b>100</b><small>баллов за скорость</small></div>
+        <div class="stat"><b>∞</b><small>потенциала</small></div>
+      </div>
+    </section>
+
+    <!-- ШАГИ -->
+    <section id="steps">
+      <h2 class="reveal">Как это было сделано</h2>
+      <p class="section-sub reveal">
+        Пять простых шагов от пустого файла до публичной ссылки.
+      </p>
+
+      <div class="timeline">
+        <div class="step reveal">
+          <h3>1. Написал код</h3>
+          <p>Создал <code>index.html</code> со встроенными стилями и скриптом.</p>
+        </div>
+        <div class="step reveal">
+          <h3>2. Создал репозиторий</h3>
+          <p>Публичный репозиторий <code>my-first-site</code> на GitHub.</p>
+        </div>
+        <div class="step reveal">
+          <h3>3. Загрузил файл</h3>
+          <p>Через «Add file → Upload files» и коммит в ветку <code>main</code>.</p>
+        </div>
+        <div class="step reveal">
+          <h3>4. Включил GitHub Pages</h3>
+          <p>Settings → Pages → Deploy from a branch → main / (root) → Save.</p>
+        </div>
+        <div class="step reveal">
+          <h3>5. Получил ссылку</h3>
+          <p>Сайт доступен по адресу <code>https://логин.github.io/my-first-site/</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts">
+      <h2 class="reveal">Контакты</h2>
+      <p class="section-sub reveal">
+        Замени ссылки на свои — и страница станет полноценной визиткой.
+      </p>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon">🐙</div>
+          <h3>GitHub</h3>
+          <p><a href="https://github.com/" target="_blank" rel="noopener" style="color: var(--accent2);">github.com/твой-логин</a></p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">✉️</div>
+          <h3>Почта</h3>
+          <p><a href="mailto:you@example.com" style="color: var(--accent2);">you@example.com</a></p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🚀</div>
+          <h3>Проект</h3>
+          <p><a href="#" style="color: var(--accent2);">Ссылка на этот сайт</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Сделано с <span class="heart">♥</span> на GitHub Pages · <span id="year"></span>
+  </footer>
+
+  <script>
+    // ---------- Год в футере ----------
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ---------- Тема ----------
+    const html = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme) {
+      html.dataset.theme = savedTheme;
+    }
+    themeBtn.textContent = html.dataset.theme === "light" ? "☀️" : "🌙";
+
+    themeBtn.addEventListener("click", () => {
+      const next = html.dataset.theme === "light" ? "dark" : "light";
+      html.dataset.theme = next;
+      localStorage.setItem("theme", next);
+      themeBtn.textContent = next === "light" ? "☀️" : "🌙";
+    });
+
+    // ---------- Печатающийся текст ----------
+    const phrases = [
+      "HTML • CSS • JavaScript",
+      "Адаптивно и быстро",
+      "Опубликовано на GitHub Pages",
+      "Без единой зависимости"
+    ];
+
+    const typedEl = document.getElementById("typed");
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = phrases[phraseIndex];
+
+      if (!deleting) {
+        charIndex++;
+        typedEl.textContent = current.slice(0, charIndex);
+        if (charIndex === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1600);
+          return;
+        }
+        setTimeout(typeLoop, 70);
+      } else {
+        charIndex--;
+        typedEl.textContent = current.slice(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(typeLoop, 350);
+          return;
+        }
+        setTimeout(typeLoop, 35);
+      }
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      typedEl.textContent = phrases[0];
+    } else {
+      typeLoop();
+    }
+
+    // ---------- Появление при скролле ----------
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.min(i * 70, 350)}ms`;
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    // ---------- Свечение под курсором ----------
+    const glow = document.getElementById("cursorGlow");
+    if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
+      window.addEventListener("pointermove", (e) => {
+        glow.style.opacity = "1";
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+      });
+      window.addEventListener("pointerleave", () => {
+        glow.style.opacity = "0";
+      });
+    }
+
+    // ---------- Частицы на canvas ----------
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let width, height, particles;
+    const mouse = { x: null, y: null };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      createParticles();
+    }
+
+    function createParticles() {
+      const count = Math.min(110, Math.floor((width * height) / 16000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.6,
+        hue: Math.random() > 0.5 ? 260 : 190
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      const isLight = html.dataset.theme === "light";
+      const lineAlpha = isLight ? 0.12 : 0.16;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        // Притяжение к курсору
+        if (mouse.x !== null) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 160) {
+            p.x += dx * 0.004;
+            p.y += dy * 0.004;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 68%, ${isLight ? 0.55 : 0.85})`;
+        ctx.fill();
+
+        // Связи между частицами
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `hsla(230, 90%, 70%, ${lineAlpha * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener("pointerleave", () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    resize();
+    if (!reduceMotion) {
+      draw();
+    } else {
+      // Статичный кадр без анимации
+      ctx.clearRect(0, 0, width, height);
+    }
+  </script>
+</body>
+</html>
